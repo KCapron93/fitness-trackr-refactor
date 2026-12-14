@@ -55,3 +55,11 @@ export async function deleteActivity(token, id) {
     throw Error(result.message);
   }
 }
+
+/** Fetches a single activity by its ID. */
+export async function getActivity(id) {
+  const response = await fetch(`${API}/activities/${id}`);
+  const result = await response.json();
+  if (!response.ok) throw Error(result.message);
+  return result;
+}
