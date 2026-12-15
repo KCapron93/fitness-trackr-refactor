@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { getActivity } from "../api/activities";
+import { useNavigate, useParams } from "react-router";
+import { deleteActivity, getActivity } from "../api/activities";
+import { useAuth } from "../auth/AuthContext";
 
 /** Shows the name, description, and creator of a single activity. */
 export default function ActivityDetails() {
   const { id } = useParams();
+  const { token } = useAuth();
+  const navigate = useNavigate();
 
   const [activity, setActivity] = useState(null);
   const [error, setError] = useState(null);
@@ -21,7 +24,17 @@ export default function ActivityDetails() {
     syncActivity();
   }, [id]);
 
-  if (error) return <p role="alert">{error}</p>;
+  const tryDelete = async () => {
+    setError(null);
+    try {
+      await deleteActivity(token, id);
+      navigate("/activities");
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
+  if (error && !activity) return <p role="alert">{error}</p>;
   if (!activity) return <p>Loading...</p>;
 
   return (
@@ -29,6 +42,8 @@ export default function ActivityDetails() {
       <h1>{activity.name}</h1>
       <p>{activity.description}</p>
       <p>Created by {activity.creatorName}</p>
+      {token && <button onClick={tryDelete}>Delete</button>}
+      {error && <p role="alert">{error}</p>}
     </article>
   );
 }

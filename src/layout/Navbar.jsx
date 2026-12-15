@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 
 export default function Navbar() {
@@ -9,7 +9,7 @@ export default function Navbar() {
       <nav>
         <Link to="/activities">Activities</Link>
         {token ? (
-          <a onClick={() => logout()}>Log out</a>
+          <button onClick={() => logout()}>Log out</button>
         ) : (
           <>
             <Link to="/register">Register</Link>

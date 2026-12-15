@@ -1,19 +1,22 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router";
 import ActivityDetails from "./activities/ActivityDetails";
 import Register from "./auth/Register";
 import Login from "./auth/Login";
 import ActivitiesPage from "./activities/ActivitiesPage";
 import Error404 from "./Error404.jsx";
+import Layout from "./layout/Layout";
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/register" element={<Register />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/activities" element={<ActivitiesPage />} />
-      <Route path="*" element={<Error404 />} />
-      <Route path="/activities" element={<ActivitiesPage />} />
-      <Route path="/activities/:id" element={<ActivityDetails />} />
+      <Route element={<Layout />}>
+        <Route index element={<ActivitiesPage />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/activities" element={<ActivitiesPage />} />
+        <Route path="/activities/:id" element={<ActivityDetails />} />
+        <Route path="*" element={<Error404 />} />
+      </Route>
     </Routes>
   );
 }
